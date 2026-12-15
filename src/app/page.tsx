@@ -22,16 +22,39 @@ import { soundEngine } from '@/lib/soundEngine';
 
 type Stage = 'door' | 'terminal' | 'heart' | 'universe';
 
-function SwipeSection({ children }: { children: React.ReactNode }) {
+function SwipeSection({
+  id,
+  nextId,
+  children,
+}: {
+  id: string;
+  nextId?: string;
+  children: React.ReactNode;
+}) {
   return (
     <motion.div
+      id={id}
       initial={{ opacity: 0.35, y: 26, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 0.16 }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="snap-start"
+      className="relative snap-start"
     >
       {children}
+      {nextId && (
+        <div className="flex justify-center pb-10 -mt-10 relative z-20">
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playChime(2);
+              document.getElementById(nextId)?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="min-h-[44px] px-6 py-2 rounded-full border border-rosegold/35 bg-[#0b1024]/75 backdrop-blur-md text-cream/85 text-xs tracking-[0.2em] uppercase hover:border-candle/60 hover:text-candle transition-colors"
+          >
+            Next ↓
+          </button>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -109,28 +132,28 @@ export default function HomePage() {
               transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10"
             >
-              <SwipeSection>
+              <SwipeSection id="sec-constellation" nextId="sec-gravity">
                 <ConstellationOfYou onSecretTrigger={() => setSecretOpen(true)} />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-gravity" nextId="sec-game">
                 <LittleGravity />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-game" nextId="sec-rose">
                 <TheQuietGame />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-rose" nextId="sec-letter">
                 <RoseSilhouette />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-letter" nextId="sec-jersey">
                 <TheLetter onSecretTrigger={() => setSecretOpen(true)} />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-jersey" nextId="sec-capsule">
                 <JerseyReveal />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-capsule" nextId="sec-closing">
                 <TimeCapsule />
               </SwipeSection>
-              <SwipeSection>
+              <SwipeSection id="sec-closing">
                 <FinalClosing />
               </SwipeSection>
             </motion.div>
