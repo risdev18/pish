@@ -161,32 +161,32 @@ export default function HomePage() {
               <SwipeSection id="sec-closing" onVisible={setActiveSec}>
                 <FinalClosing />
               </SwipeSection>
-
-              {nextSectionId && (
-                <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundEngine.playChime(2);
-                      setActiveSec(nextSectionId);
-                      document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="min-h-[44px] px-5 py-2 rounded-full border border-candle/45 bg-[#0b1024]/90 backdrop-blur-md text-cream text-[11px] sm:text-xs tracking-[0.18em] uppercase shadow-[0_8px_28px_rgba(0,0,0,0.6)] hover:border-candle hover:text-candle transition-colors flex items-center gap-2 whitespace-nowrap"
-                  >
-                    <span>Scroll or tap</span>
-                    <motion.span
-                      animate={{ y: [0, 3.5, 0] }}
-                      transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-                      className="text-candle text-sm leading-none"
-                    >
-                      ↓
-                    </motion.span>
-                  </button>
-                </div>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
+      )}
+
+      {loaded && stage === 'universe' && nextSectionId && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40">
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playChime(2);
+              setActiveSec(nextSectionId);
+              document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="min-h-[44px] px-5 py-2 rounded-full border border-candle/50 bg-[#0b1024]/90 backdrop-blur-md text-cream text-[11px] sm:text-xs tracking-[0.18em] uppercase shadow-[0_8px_28px_rgba(0,0,0,0.6)] hover:border-candle hover:text-candle transition-colors flex items-center gap-2 whitespace-nowrap"
+          >
+            <span>Scroll or tap</span>
+            <motion.span
+              animate={{ y: [0, 3.5, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="text-candle text-sm leading-none"
+            >
+              ↓
+            </motion.span>
+          </button>
+        </div>
       )}
 
       <HiddenLayerModal open={secretOpen} onClose={() => setSecretOpen(false)} />
