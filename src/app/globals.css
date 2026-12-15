@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #070b18;
+  color: #f5efe6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Soft film grain over everything */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(245, 239, 230, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Warm paper texture for The Letter */
+.letter-paper {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(232, 197, 135, 0.09), transparent 55%),
+    linear-gradient(165deg, #161b2e 0%, #0f1323 100%);
+  border: 1px solid rgba(200, 155, 140, 0.22);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(245, 239, 230, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
