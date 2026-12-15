@@ -22,6 +22,20 @@ import { soundEngine } from '@/lib/soundEngine';
 
 type Stage = 'door' | 'terminal' | 'heart' | 'universe';
 
+function SwipeSection({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0.35, y: 26, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.16 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      className="snap-start"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function HomePage() {
   const [loaded, setLoaded] = useState(false);
   const [stage, setStage] = useState<Stage>('door');
@@ -95,14 +109,30 @@ export default function HomePage() {
               transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10"
             >
-              <ConstellationOfYou onSecretTrigger={() => setSecretOpen(true)} />
-              <LittleGravity />
-              <TheQuietGame />
-              <RoseSilhouette />
-              <TheLetter onSecretTrigger={() => setSecretOpen(true)} />
-              <JerseyReveal />
-              <TimeCapsule />
-              <FinalClosing />
+              <SwipeSection>
+                <ConstellationOfYou onSecretTrigger={() => setSecretOpen(true)} />
+              </SwipeSection>
+              <SwipeSection>
+                <LittleGravity />
+              </SwipeSection>
+              <SwipeSection>
+                <TheQuietGame />
+              </SwipeSection>
+              <SwipeSection>
+                <RoseSilhouette />
+              </SwipeSection>
+              <SwipeSection>
+                <TheLetter onSecretTrigger={() => setSecretOpen(true)} />
+              </SwipeSection>
+              <SwipeSection>
+                <JerseyReveal />
+              </SwipeSection>
+              <SwipeSection>
+                <TimeCapsule />
+              </SwipeSection>
+              <SwipeSection>
+                <FinalClosing />
+              </SwipeSection>
             </motion.div>
           )}
         </AnimatePresence>

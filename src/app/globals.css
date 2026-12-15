@@ -12,6 +12,8 @@ body {
   color: #f5efe6;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  overscroll-behavior-y: contain;
 }
 
 /* Soft film grain over everything */
