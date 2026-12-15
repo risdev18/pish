@@ -75,7 +75,7 @@ export default function HomePage() {
   return (
     <main className="relative min-h-screen w-full">
       <AmbientLayer />
-      <ChaandBaaliyanPlayer started={audioStarted} muted={muted} />
+      <ChaandBaaliyanPlayer started={loaded && audioStarted} muted={muted} />
 
       <button
         type="button"

@@ -155,34 +155,18 @@ export function TheDoor({
         )}
       </AnimatePresence>
 
-      {/* Soft opening doorway when password succeeds */}
+      {/* Soft warm light expansion when password succeeds */}
       {expanding && (
-        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, scaleY: 0.2 }}
-            animate={{ opacity: 1, scaleY: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="absolute inset-y-0 w-1.5 bg-candle/90 blur-[2px] shadow-[0_0_40px_rgba(232,197,135,0.95)]"
-          />
-          <motion.div
-            initial={{ x: 0 }}
-            animate={{ x: '-55%' }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-y-0 left-0 w-1/2 bg-[#050816] border-r border-candle/40"
-          />
-          <motion.div
-            initial={{ x: 0 }}
-            animate={{ x: '55%' }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-y-0 right-0 w-1/2 bg-[#050816] border-l border-candle/40"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 0.95, scale: 2.8 }}
-            transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="w-72 h-72 rounded-full bg-gradient-radial from-candle/50 via-rosegold/25 to-transparent blur-2xl"
-          />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.4 }}
+          animate={{ opacity: 1, scale: 18 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed z-50 w-24 h-24 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(232,197,135,0.45) 0%, rgba(216,163,157,0.18) 45%, rgba(5,8,22,0.96) 75%)',
+          }}
+        />
       )}
     </section>
   );

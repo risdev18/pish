@@ -8,7 +8,7 @@ export function NameLoader({ onDone }: { onDone: () => void }) {
   const letters = Array.from(SITE_CONTENT.herName);
 
   useEffect(() => {
-    const t = setTimeout(onDone, 2300);
+    const t = setTimeout(onDone, 1300);
     return () => clearTimeout(t);
   }, [onDone]);
 
@@ -31,8 +31,8 @@ export function NameLoader({ onDone }: { onDone: () => void }) {
               textShadow: '0 0 28px rgba(232, 197, 135, 0.55)'
             }}
             transition={{
-              delay: idx * 0.16,
-              duration: 0.7,
+              delay: idx * 0.09,
+              duration: 0.45,
               ease: [0.22, 1, 0.36, 1]
             }}
             className="font-serif italic text-4xl sm:text-6xl tracking-wide text-cream"
