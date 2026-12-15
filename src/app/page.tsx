@@ -22,39 +22,37 @@ import { soundEngine } from '@/lib/soundEngine';
 
 type Stage = 'door' | 'terminal' | 'heart' | 'universe';
 
+const SECTION_IDS = [
+  'sec-constellation',
+  'sec-gravity',
+  'sec-game',
+  'sec-rose',
+  'sec-letter',
+  'sec-jersey',
+  'sec-capsule',
+  'sec-closing',
+] as const;
+
 function SwipeSection({
   id,
-  nextId,
+  onVisible,
   children,
 }: {
   id: string;
-  nextId?: string;
+  onVisible?: (id: string) => void;
   children: React.ReactNode;
 }) {
   return (
     <motion.div
       id={id}
-      initial={{ opacity: 0.35, y: 26, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 0.16 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="relative snap-start"
+      initial={{ opacity: 0.4, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      onViewportEnter={() => onVisible?.(id)}
+      viewport={{ once: false, amount: 0.25 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="relative"
     >
       {children}
-      {nextId && (
-        <div className="flex justify-center pb-10 -mt-10 relative z-20">
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playChime(2);
-              document.getElementById(nextId)?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="min-h-[44px] px-6 py-2 rounded-full border border-rosegold/35 bg-[#0b1024]/75 backdrop-blur-md text-cream/85 text-xs tracking-[0.2em] uppercase hover:border-candle/60 hover:text-candle transition-colors"
-          >
-            Next ↓
-          </button>
-        </div>
-      )}
     </motion.div>
   );
 }
@@ -64,7 +62,14 @@ export default function HomePage() {
   const [stage, setStage] = useState<Stage>('door');
   const [muted, setMuted] = useState(false);
   const [audioStarted, setAudioStarted] = useState(true);
+  const [activeSec, setActiveSec] = useState<string>(SECTION_IDS[0]);
   const [secretOpen, setSecretOpen] = useState(false);
+
+  const nextSectionIdx = SECTION_IDS.indexOf(activeSec as (typeof SECTION_IDS)[number]) + 1;
+  const nextSectionId =
+    nextSectionIdx > 0 && nextSectionIdx < SECTION_IDS.length
+      ? SECTION_IDS[nextSectionIdx]
+      : null;
 
   function toggleAudio() {
     const nextMuted = soundEngine.toggleMute();
@@ -132,30 +137,46 @@ export default function HomePage() {
               transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10"
             >
-              <SwipeSection id="sec-constellation" nextId="sec-gravity">
+              <SwipeSection id="sec-constellation" onVisible={setActiveSec}>
                 <ConstellationOfYou onSecretTrigger={() => setSecretOpen(true)} />
               </SwipeSection>
-              <SwipeSection id="sec-gravity" nextId="sec-game">
+              <SwipeSection id="sec-gravity" onVisible={setActiveSec}>
                 <LittleGravity />
               </SwipeSection>
-              <SwipeSection id="sec-game" nextId="sec-rose">
+              <SwipeSection id="sec-game" onVisible={setActiveSec}>
                 <TheQuietGame />
               </SwipeSection>
-              <SwipeSection id="sec-rose" nextId="sec-letter">
+              <SwipeSection id="sec-rose" onVisible={setActiveSec}>
                 <RoseSilhouette />
               </SwipeSection>
-              <SwipeSection id="sec-letter" nextId="sec-jersey">
+              <SwipeSection id="sec-letter" onVisible={setActiveSec}>
                 <TheLetter onSecretTrigger={() => setSecretOpen(true)} />
               </SwipeSection>
-              <SwipeSection id="sec-jersey" nextId="sec-capsule">
+              <SwipeSection id="sec-jersey" onVisible={setActiveSec}>
                 <JerseyReveal />
               </SwipeSection>
-              <SwipeSection id="sec-capsule" nextId="sec-closing">
+              <SwipeSection id="sec-capsule" onVisible={setActiveSec}>
                 <TimeCapsule />
               </SwipeSection>
-              <SwipeSection id="sec-closing">
+              <SwipeSection id="sec-closing" onVisible={setActiveSec}>
                 <FinalClosing />
               </SwipeSection>
+
+              {nextSectionId && (
+                <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playChime(2);
+                      setActiveSec(nextSectionId);
+                      document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="min-h-[44px] px-6 py-2 rounded-full border border-rosegold/45 bg-[#0b1024]/85 backdrop-blur-md text-cream text-xs tracking-[0.2em] uppercase shadow-[0_8px_28px_rgba(0,0,0,0.5)] hover:border-candle/70 hover:text-candle transition-colors"
+                  >
+                    Next ↓
+                  </button>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

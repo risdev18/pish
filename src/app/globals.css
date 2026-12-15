@@ -6,14 +6,16 @@
   color-scheme: dark;
 }
 
-html,
+html {
+  background-color: #070b18;
+  color: #f5efe6;
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #070b18;
   color: #f5efe6;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
-  overscroll-behavior-y: contain;
+  overflow-x: clip;
 }
 
 /* Soft film grain over everything */
