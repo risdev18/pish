@@ -140,7 +140,7 @@ export function TimeCapsule() {
                 disabled={saving}
                 className="w-full min-h-[46px] rounded-full border border-candle/50 bg-candle/15 text-cream text-xs tracking-[0.2em] uppercase hover:bg-candle/25 disabled:opacity-50 transition-colors"
               >
-                {saving ? 'Sealing...' : error ? 'Try sealing again' : 'Seal the capsule'}
+                {saving ? 'Sending...' : error ? 'Try sending again' : 'Send quietly'}
               </button>
             </form>
           )}

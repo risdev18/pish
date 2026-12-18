@@ -134,11 +134,11 @@ export const SITE_CONTENT = {
     caption: 'Your birthday, and the number on my jersey. Always felt like a quiet coincidence worth keeping.'
   },
   timeCapsule: {
-    heading: 'Time Capsule',
-    subheading: 'Leave one quiet reaction if you wish — or simply seal it as it is.',
-    presets: ['This made me smile', 'This is really beautiful'],
-    placeholder: 'Or write a few words of your own...',
-    sealedMessage: 'Sealed with a soft glow. Thank you for being here.'
+    heading: 'Whatever you want to say',
+    subheading: 'No pressure at all — if you feel like saying anything, you can leave it here.',
+    presets: ['This made me smile', 'Thank you for this'],
+    placeholder: 'Whatever you want to say, you can say here...',
+    sealedMessage: 'Thank you for being here. Everything is completely okay.'
   },
   hiddenLayer: {
     hint: 'A gentle secret: press and hold the glowing North Star in the constellation (or tap the signature in the letter three times).',

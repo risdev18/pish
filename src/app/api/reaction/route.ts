@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
 import { SITE_CONTENT } from '@/config/content';
 import { checkRateLimit, getClientKey } from '@/lib/rateLimit';
+import { addLocalReaction } from '@/lib/localReactions';
 
 function cleanText(val: unknown, maxLen: number): string | null {
   if (typeof val !== 'string') return null;
@@ -59,5 +60,6 @@ export async function POST(req: Request) {
     }
   }
 
+  addLocalReaction(preset, message);
   return NextResponse.json({ ok: true, persisted: false, mode: 'local' });
 }
