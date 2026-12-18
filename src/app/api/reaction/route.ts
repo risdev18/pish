@@ -31,9 +31,9 @@ export async function POST(req: Request) {
   const preset = rawPreset && allowedPresets.has(rawPreset) ? rawPreset : null;
   const message = cleanText(body.message, 600);
 
-  if (!preset && !message) {
+  if (!message) {
     return NextResponse.json(
-      { ok: false, persisted: false, error: 'Choose a feeling or write a short note first.' },
+      { ok: false, persisted: false, error: 'Please write a short note before sending.' },
       { status: 400 }
     );
   }

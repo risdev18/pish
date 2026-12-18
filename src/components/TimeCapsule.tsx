@@ -18,8 +18,8 @@ export function TimeCapsule() {
     if (saving) return;
     setError('');
 
-    if (!preset && !message.trim()) {
-      setError('Pick a feeling above or write a short note first.');
+    if (!message.trim()) {
+      setError('Please write a few words in the box below before sending.');
       return;
     }
 
@@ -119,8 +119,9 @@ export function TimeCapsule() {
               <textarea
                 rows={3}
                 maxLength={600}
+                required
                 value={message}
-                aria-label="Optional personal note"
+                aria-label="Your message"
                 onChange={(e) => {
                   setMessage(e.target.value);
                   if (error) setError('');

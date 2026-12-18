@@ -135,7 +135,7 @@ export const SITE_CONTENT = {
   },
   timeCapsule: {
     heading: 'Whatever you want to say',
-    subheading: 'No pressure at all — if you feel like saying anything, you can leave it here.',
+    subheading: 'Take your time — write whatever you feel like saying below.',
     presets: ['This made me smile', 'Thank you for this'],
     placeholder: 'Whatever you want to say, you can say here...',
     sealedMessage: 'Thank you for being here. Everything is completely okay.'
