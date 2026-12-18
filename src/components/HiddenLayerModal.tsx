@@ -1,13 +1,26 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
 import { SITE_CONTENT } from '@/config/content';
 
 export function HiddenLayerModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   return (
     <AnimatePresence>
       {open && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Hidden Layer Message"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -29,6 +42,7 @@ export function HiddenLayerModal({ open, onClose }: { open: boolean; onClose: ()
             <button
               type="button"
               onClick={onClose}
+              autoFocus
               className="mt-6 min-h-[44px] px-7 rounded-full border border-rosegold/40 text-xs tracking-[0.18em] uppercase text-lavender hover:text-cream"
             >
               Close quietly

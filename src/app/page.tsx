@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { AmbientLayer } from '@/components/AmbientLayer';
@@ -22,15 +22,15 @@ import { soundEngine } from '@/lib/soundEngine';
 
 type Stage = 'door' | 'terminal' | 'heart' | 'universe';
 
-const SECTION_IDS = [
-  'sec-constellation',
-  'sec-gravity',
-  'sec-game',
-  'sec-rose',
-  'sec-letter',
-  'sec-jersey',
-  'sec-capsule',
-  'sec-closing',
+const CHAPTERS = [
+  { id: 'sec-constellation', num: '01', label: 'Constellation' },
+  { id: 'sec-gravity', num: '02', label: 'Little Gravity' },
+  { id: 'sec-game', num: '03', label: 'Quiet Game' },
+  { id: 'sec-rose', num: '04', label: 'A Rose' },
+  { id: 'sec-letter', num: '05', label: 'The Letter' },
+  { id: 'sec-jersey', num: '06', label: 'Number 18' },
+  { id: 'sec-capsule', num: '07', label: 'Time Capsule' },
+  { id: 'sec-closing', num: '08', label: 'Closing' },
 ] as const;
 
 function SwipeSection({
@@ -45,7 +45,7 @@ function SwipeSection({
   return (
     <motion.div
       id={id}
-      initial={{ opacity: 0.4, y: 20 }}
+      initial={{ opacity: 0.4, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       onViewportEnter={() => onVisible?.(id)}
       viewport={{ once: false, amount: 0.25 }}
@@ -62,14 +62,19 @@ export default function HomePage() {
   const [stage, setStage] = useState<Stage>('door');
   const [muted, setMuted] = useState(false);
   const [audioStarted, setAudioStarted] = useState(true);
-  const [activeSec, setActiveSec] = useState<string>(SECTION_IDS[0]);
+  const [activeSec, setActiveSec] = useState<string>(CHAPTERS[0].id);
+  const [chapterMenuOpen, setChapterMenuOpen] = useState(false);
   const [secretOpen, setSecretOpen] = useState(false);
 
-  const nextSectionIdx = SECTION_IDS.indexOf(activeSec as (typeof SECTION_IDS)[number]) + 1;
-  const nextSectionId =
-    nextSectionIdx > 0 && nextSectionIdx < SECTION_IDS.length
-      ? SECTION_IDS[nextSectionIdx]
-      : null;
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+
+  const activeIdx = Math.max(
+    0,
+    CHAPTERS.findIndex((c) => c.id === activeSec)
+  );
+  const activeChapter = CHAPTERS[activeIdx] || CHAPTERS[0];
+  const nextChapter = activeIdx + 1 < CHAPTERS.length ? CHAPTERS[activeIdx + 1] : null;
 
   function toggleAudio() {
     const nextMuted = soundEngine.toggleMute();
@@ -77,18 +82,98 @@ export default function HomePage() {
     setMuted(nextMuted);
   }
 
+  function jumpToSection(id: string) {
+    setActiveSec(id);
+    setChapterMenuOpen(false);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+
   return (
     <main className="relative min-h-screen w-full">
       <AmbientLayer />
       <ChaandBaaliyanPlayer started={loaded && audioStarted} muted={muted} />
 
+      {/* Discreet top progress hairline in universe stage */}
+      {loaded && stage === 'universe' && (
+        <div className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-cream/5 pointer-events-none">
+          <motion.div
+            style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+            className="h-full bg-gradient-to-r from-rosegold via-candle to-lavender"
+          />
+        </div>
+      )}
+
+      {/* Discreet chapter indicator + quick chapter switcher */}
+      {loaded && stage === 'universe' && (
+        <div className="fixed top-5 left-5 z-40">
+          <button
+            type="button"
+            onClick={() => setChapterMenuOpen((v) => !v)}
+            aria-expanded={chapterMenuOpen}
+            aria-label={`Chapter ${activeChapter.num} of 08: ${activeChapter.label}`}
+            className="min-h-[44px] px-4 rounded-full border border-rosegold/25 bg-[#0b1024]/75 backdrop-blur-md text-[11px] tracking-[0.2em] uppercase text-cream/80 hover:border-candle/50 hover:text-candle transition-colors flex items-center gap-2"
+          >
+            <span className="text-candle font-medium">{activeChapter.num}</span>
+            <span className="text-cream/30">/</span>
+            <span className="text-lavender/65">08</span>
+            <span className="hidden sm:inline text-cream/70 ml-1">· {activeChapter.label}</span>
+          </button>
+
+          <AnimatePresence>
+            {chapterMenuOpen && (
+              <motion.nav
+                aria-label="Chapters"
+                initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                transition={{ duration: 0.25 }}
+                className="mt-2 w-52 rounded-2xl border border-rosegold/25 bg-[#0b1024]/95 backdrop-blur-xl p-2 shadow-2xl"
+              >
+                {CHAPTERS.map((ch) => {
+                  const isCurrent = ch.id === activeSec;
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playChime(1);
+                        jumpToSection(ch.id);
+                      }}
+                      className={`w-full min-h-[40px] px-3 py-1.5 rounded-xl text-left text-xs tracking-wider flex items-center gap-2.5 transition-colors ${
+                        isCurrent
+                          ? 'bg-candle/15 text-candle'
+                          : 'text-cream/75 hover:bg-cream/5 hover:text-cream'
+                      }`}
+                    >
+                      <span className="text-[10px] opacity-70">{ch.num}</span>
+                      <span>{ch.label}</span>
+                    </button>
+                  );
+                })}
+              </motion.nav>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* Clear, accessible sound toggle */}
       <button
         type="button"
         onClick={toggleAudio}
+        aria-pressed={!muted}
         aria-label={muted ? 'Unmute ambient sound' : 'Mute ambient sound'}
-        className="fixed top-5 right-5 z-40 min-w-[44px] min-h-[44px] rounded-full border border-rosegold/30 bg-[#0b1024]/75 backdrop-blur-md flex items-center justify-center text-cream/85 hover:text-candle transition-colors"
+        title={muted ? 'Sound off — tap to play' : 'Sound on — tap to mute'}
+        className={`fixed top-5 right-5 z-40 min-w-[44px] min-h-[44px] px-3 rounded-full border backdrop-blur-md flex items-center justify-center gap-1.5 transition-colors ${
+          muted
+            ? 'border-rosegold/25 bg-[#0b1024]/75 text-cream/70 hover:text-cream'
+            : 'border-candle/45 bg-[#0b1024]/80 text-candle hover:border-candle'
+        }`}
       >
         {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-candle" />}
+        <span className="hidden sm:inline text-[10px] tracking-[0.18em] uppercase">
+          {muted ? 'Muted' : 'Sound'}
+        </span>
       </button>
 
       <AnimatePresence mode="wait">
@@ -159,21 +244,20 @@ export default function HomePage() {
                 <TimeCapsule />
               </SwipeSection>
               <SwipeSection id="sec-closing" onVisible={setActiveSec}>
-                <FinalClosing />
+                <FinalClosing onRevisit={() => jumpToSection('sec-constellation')} />
               </SwipeSection>
             </motion.div>
           )}
         </AnimatePresence>
       )}
 
-      {loaded && stage === 'universe' && nextSectionId && (
+      {loaded && stage === 'universe' && nextChapter && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40">
           <button
             type="button"
             onClick={() => {
               soundEngine.playChime(2);
-              setActiveSec(nextSectionId);
-              document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth' });
+              jumpToSection(nextChapter.id);
             }}
             className="min-h-[44px] px-5 py-2 rounded-full border border-candle/50 bg-[#0b1024]/90 backdrop-blur-md text-cream text-[11px] sm:text-xs tracking-[0.18em] uppercase shadow-[0_8px_28px_rgba(0,0,0,0.6)] hover:border-candle hover:text-candle transition-colors flex items-center gap-2 whitespace-nowrap"
           >

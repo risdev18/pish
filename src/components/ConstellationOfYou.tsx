@@ -76,6 +76,7 @@ export function ConstellationOfYou({ onSecretTrigger }: { onSecretTrigger: () =>
         {stars.map((star, idx) => {
           const isLit = idx < connectedCount;
           const isNext = idx === connectedCount;
+          const isSelected = activeStar?.id === star.id;
           return (
             <button
               key={star.id}
@@ -87,22 +88,32 @@ export function ConstellationOfYou({ onSecretTrigger }: { onSecretTrigger: () =>
               onPointerLeave={cancelHold}
               style={{ left: `${star.x}%`, top: `${star.y}%` }}
               aria-label={`Star ${star.letter}`}
-              className="absolute -translate-x-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex flex-col items-center justify-center group focus:outline-none"
+              aria-pressed={isLit}
+              className="absolute -translate-x-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex flex-col items-center justify-center group"
             >
-              <motion.span
-                animate={isNext ? { scale: [1, 1.32, 1] } : { scale: 1 }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className={`w-3.5 h-3.5 rounded-full transition-colors duration-300 ${
-                  isLit
-                    ? 'bg-candle shadow-[0_0_18px_rgba(232,197,135,0.9)]'
-                    : isNext
-                    ? 'bg-blush shadow-[0_0_14px_rgba(242,215,217,0.8)]'
-                    : 'bg-cream/35 group-hover:bg-cream/70'
-                }`}
-              />
+              <span className="relative flex items-center justify-center">
+                {isSelected && (
+                  <motion.span
+                    layoutId="active-star-ring"
+                    className="absolute w-7 h-7 rounded-full border border-candle/50"
+                    transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  />
+                )}
+                <motion.span
+                  animate={isNext ? { scale: [1, 1.32, 1] } : { scale: 1 }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className={`w-3.5 h-3.5 rounded-full transition-colors duration-300 ${
+                    isLit
+                      ? 'bg-candle shadow-[0_0_18px_rgba(232,197,135,0.9)]'
+                      : isNext
+                      ? 'bg-blush shadow-[0_0_14px_rgba(242,215,217,0.8)]'
+                      : 'bg-cream/35 group-hover:bg-cream/70'
+                  }`}
+                />
+              </span>
               <span
-                className={`mt-1 font-serif italic text-xs transition-opacity ${
-                  isLit ? 'text-candle opacity-100' : 'text-lavender/50 opacity-70'
+                className={`mt-1.5 font-serif italic text-xs transition-opacity ${
+                  isLit ? 'text-candle opacity-100' : 'text-lavender/55 opacity-75'
                 }`}
               >
                 {star.letter}

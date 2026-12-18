@@ -12,21 +12,28 @@ export function TerminalReveal({ onComplete }: { onComplete: () => void }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setLineIdx(lines.length);
+      setReady(true);
+      return;
+    }
+
     if (lineIdx >= lines.length) {
-      const t = setTimeout(() => setReady(true), 450);
+      const t = setTimeout(() => setReady(true), 400);
       return () => clearTimeout(t);
     }
 
     const current = lines[lineIdx];
     if (charIdx < current.length) {
-      const t = setTimeout(() => setCharIdx((c) => c + 1), 38);
+      const t = setTimeout(() => setCharIdx((c) => c + 1), 32);
       return () => clearTimeout(t);
     }
 
     const pause = setTimeout(() => {
       setLineIdx((l) => l + 1);
       setCharIdx(0);
-    }, 520);
+    }, 450);
     return () => clearTimeout(pause);
   }, [lineIdx, charIdx, lines]);
 

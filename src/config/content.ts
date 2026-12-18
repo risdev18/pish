@@ -24,7 +24,7 @@ export interface QuietPair {
 }
 
 export const SITE_CONTENT = {
-  herName: 'Piuysha',
+  herName: 'Piyusha',
   door: {
     subtitle: 'A quiet little universe built for one person, with zero rush.',
     enterLabel: 'Enter',
@@ -35,7 +35,7 @@ export const SITE_CONTENT = {
   terminalReveal: {
     lines: [
       'Stepping into a quiet space...',
-      'A small note kept safe for Piuysha...',
+      'A small note kept safe for Piyusha...',
       'Take your time with every page.'
     ],
     buttonLabel: 'Open Note'
@@ -43,7 +43,6 @@ export const SITE_CONTENT = {
   multilingualHeart: {
     centerName: 'Piyusha',
     continueLabel: 'Step inside →',
-    secretKeyPass: '1818',
     phrases: [
       'Hey Piyusha',
       'हे पियूषा',
@@ -124,9 +123,9 @@ export const SITE_CONTENT = {
   },
   letter: {
     heading: 'The Letter',
-    salutation: 'Dear Piuysha,',
+    salutation: 'Dear Piyusha,',
     body: `I know we haven't had many long conversations yet, and that is exactly why I wanted this to feel calm instead of overwhelming.\n\nWriting things out like this is a little easier for me than trying to start a conversation on campus and forgetting half of what I wanted to say. I just wanted you to know that I genuinely admire the quiet grace you carry, and getting to know you properly is something I would really value — at whatever pace feels comfortable to you.\n\nThere are no expectations here, no rush, and no wrong answers. Even if you simply smile and close this tab, I'm glad I was honest.`,
-    signature: '— Rishabh'
+    signature: '— Carefully written for you'
   },
   jerseyReveal: {
     kicker: 'V · A Small Coincidence',

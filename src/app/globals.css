@@ -16,6 +16,17 @@ body {
   background-color: #070b18;
   color: #f5efe6;
   overflow-x: clip;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(200, 155, 140, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(201, 195, 230, 0.05), transparent 50%);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(232, 197, 135, 0.75);
+  outline-offset: 2px;
 }
 
 /* Soft film grain over everything */

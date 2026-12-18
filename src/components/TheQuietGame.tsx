@@ -33,8 +33,12 @@ export function TheQuietGame() {
       setBusy(true);
       const first = deck.find((d) => d.uid === nextOpen[0])!;
       if (first.pair.id === card.pair.id) {
-        soundEngine.playChime(4);
         const nextMatched = [...matchedIds, card.pair.id];
+        if (nextMatched.length === pairs.length) {
+          soundEngine.playCelebration();
+        } else {
+          soundEngine.playChime(4);
+        }
         setMatchedIds(nextMatched);
         setLastLine(card.pair.line);
         setOpenUids([]);
@@ -81,6 +85,9 @@ export function TheQuietGame() {
             />
           );
         })}
+        <span className="ml-2 text-[11px] tracking-[0.18em] uppercase text-lavender/65">
+          {matchedIds.length} / {pairs.length}
+        </span>
       </div>
 
       <div className="mt-7 grid grid-cols-4 gap-3 sm:gap-4 w-full max-w-md">
@@ -120,6 +127,19 @@ export function TheQuietGame() {
             {allMatched ? SITE_CONTENT.quietGame.hiddenMessage : lastLine}
           </motion.p>
         </AnimatePresence>
+        {allMatched && (
+          <button
+            type="button"
+            onClick={() => {
+              setMatchedIds([]);
+              setOpenUids([]);
+              setLastLine('Touch any glowing symbol to begin.');
+            }}
+            className="mt-4 min-h-[40px] px-5 py-1.5 rounded-full border border-rosegold/30 text-[11px] tracking-[0.18em] uppercase text-lavender/75 hover:text-cream transition-colors"
+          >
+            Play again
+          </button>
+        )}
       </div>
     </section>
   );

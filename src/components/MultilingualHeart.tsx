@@ -263,24 +263,53 @@ export function MultilingualHeart({ onContinue }: { onContinue: () => void }) {
       ctx.fill();
 
       ctx.restore();
-      rafId = requestAnimationFrame(draw);
+      if (!reduced && !document.hidden) {
+        rafId = requestAnimationFrame(draw);
+      }
     };
 
-    rafId = requestAnimationFrame(draw);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onVis = () => {
+      if (!document.hidden && !reduced) {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+
+    if (reduced) {
+      draw(startTime + 4000);
+    } else {
+      rafId = requestAnimationFrame(draw);
+    }
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', setup);
     };
   }, [activePhrases]);
 
-  function handleKeyChange(val: string) {
+  async function handleKeyChange(val: string) {
     const clean = val.replace(/\D/g, '').slice(0, 4);
     setKeyCode(clean);
-    if (clean === cfg.secretKeyPass) {
-      soundEngine.playCelebration();
-      setLoveUnlocked(true);
-      setKeyOpen(false);
-      setKeyCode('');
+    if (clean.length === 4) {
+      try {
+        const res = await fetch('/api/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: clean, scope: 'heart' }),
+        });
+        if (res.ok) {
+          soundEngine.playCelebration();
+          setLoveUnlocked(true);
+          setKeyOpen(false);
+          setKeyCode('');
+        } else {
+          setKeyCode('');
+        }
+      } catch {
+        setKeyCode('');
+      }
     }
   }
 

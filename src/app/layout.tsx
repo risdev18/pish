@@ -16,7 +16,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Piuysha',
+  title: 'Piyusha',
   description: 'A quiet little universe.',
   robots: { index: false, follow: false }
 };

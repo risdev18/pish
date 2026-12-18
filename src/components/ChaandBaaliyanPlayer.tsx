@@ -12,6 +12,7 @@ export function ChaandBaaliyanPlayer({
   muted: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const firstRunRef = useRef(true);
 
   const sendCommand = (func: string) => {
     const win = iframeRef.current?.contentWindow;
@@ -21,6 +22,10 @@ export function ChaandBaaliyanPlayer({
 
   useEffect(() => {
     if (!started) return;
+    if (firstRunRef.current) {
+      firstRunRef.current = false;
+      return;
+    }
     if (muted) {
       sendCommand('mute');
       sendCommand('pauseVideo');
@@ -57,12 +62,6 @@ export function ChaandBaaliyanPlayer({
       title="Chaand Baaliyan background audio"
       src={src}
       allow="autoplay; encrypted-media"
-      onLoad={() => {
-        if (!muted) {
-          sendCommand('unMute');
-          sendCommand('playVideo');
-        }
-      }}
       tabIndex={-1}
       aria-hidden="true"
       className="fixed bottom-0 right-0 w-px h-px opacity-0 pointer-events-none border-0"

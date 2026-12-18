@@ -15,7 +15,7 @@ const TINY_STARS = [
   { x: '88%', y: '54%', size: 2, delay: 0.4, dur: 6.0 },
 ];
 
-export function FinalClosing() {
+export function FinalClosing({ onRevisit }: { onRevisit?: () => void }) {
   const ref = useRef<HTMLElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const [tucked, setTucked] = useState(false);
@@ -157,7 +157,9 @@ export function FinalClosing() {
         initial={{ opacity: 0 }}
         animate={closedScreen ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 2.2, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center bg-[#02030a]/90"
+        className={`absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center bg-[#02030a]/90 ${
+          closedScreen ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
       >
         <p className="font-serif italic text-4xl sm:text-5xl text-candle/90 tracking-wide">
           {continuedLine}
@@ -168,6 +170,15 @@ export function FinalClosing() {
         <p className="mt-3 font-sans text-xs sm:text-sm text-cream/45 tracking-wide">
           {subLine}
         </p>
+        {onRevisit && closedScreen && (
+          <button
+            type="button"
+            onClick={onRevisit}
+            className="mt-8 min-h-[44px] px-6 py-2 rounded-full border border-rosegold/30 text-[11px] tracking-[0.2em] uppercase text-lavender/75 hover:border-candle/55 hover:text-cream transition-colors"
+          >
+            Revisit from the beginning ↑
+          </button>
+        )}
       </motion.div>
     </section>
   );
